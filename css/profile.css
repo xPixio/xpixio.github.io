@@ -1,3 +1,7 @@
+:root.theme-dark {
+  background-color: #080d18;
+}
+
 :root.theme-dark body {
   display: grid;
   min-height: 100vh;
@@ -11,6 +15,16 @@
     radial-gradient(circle, #4a637670 1px, transparent 1px);
   background-size: auto, auto, 1.5rem 1.5rem;
   color: #f0f7ff;
+  animation: profile-fade-in 1.8s ease-out both;
+}
+
+@keyframes profile-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .container.profile {
@@ -22,16 +36,6 @@
   background: linear-gradient(145deg, #162436f7, #0d1622f7);
   box-shadow: 0 2rem 6rem #0008, 0 0 3rem #70bdd616, inset 0 1px #effaff0f;
   text-align: left;
-  animation: profile-fade-in 650ms ease-out both;
-}
-
-@keyframes profile-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .profile-header {
@@ -153,7 +157,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .container.profile {
+  :root.theme-dark body {
     animation: none;
   }
 
