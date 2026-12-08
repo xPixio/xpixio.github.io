@@ -12,16 +12,18 @@
     <meta property="og:url" content="https://xpixio.github.io/">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/170861690?v=4">
     <link rel="canonical" href="https://xpixio.github.io/">
-    <link rel="icon" href="https://avatars.githubusercontent.com/u/170861690?s=64&amp;v=4">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/profile.css?v=2">
+    <script defer src="js/profile-audio.js"></script>
   </head>
   <body>
     <main class="container profile" aria-labelledby="profile-name">
       <header class="profile-header">
         <img class="avatar avatar--soft" src="https://avatars.githubusercontent.com/u/170861690?s=256&amp;v=4" alt="" width="96" height="96" fetchpriority="high">
         <h1 id="profile-name">xPixio</h1>
+        <button class="sound-toggle" type="button" aria-label="Wznów muzykę" hidden></button>
       </header>
 
       <nav class="button-stack" aria-label="Linki xPixio">
@@ -41,10 +43,7 @@
         </a>
       </nav>
 
-      <div class="profile-audio">
-        <span id="profile-track">night</span>
-        <audio controls loop preload="none" src="assets/night.mp3" aria-labelledby="profile-track"></audio>
-      </div>
+      <audio id="profile-music" loop preload="none" src="assets/night.mp3"></audio>
     </main>
   </body>
 </html>
