@@ -4,20 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>xPixio</title>
-    <meta name="description" content="Profil xPixio. Linki do GitHuba i repozytorium HeroBot.">
+    <meta name="description" content="Profil xPixio. Discord, GitHub i repozytorium HeroBot.">
     <meta name="theme-color" content="#080d18">
     <meta property="og:type" content="website">
     <meta property="og:title" content="xPixio">
-    <meta property="og:description" content="GitHub i repozytorium HeroBot.">
+    <meta property="og:description" content="Discord, GitHub i repozytorium HeroBot.">
     <meta property="og:url" content="https://xpixio.github.io/">
     <meta property="og:image" content="https://xpixio.github.io/assets/avatar-still.webp">
     <link rel="canonical" href="https://xpixio.github.io/">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=5">
+    <link rel="stylesheet" href="css/profile.css?v=6">
     <script defer src="js/profile-audio.js?v=3"></script>
-    <script defer src="js/profile-background.js"></script>
+    <script defer src="js/profile-effects.js"></script>
   </head>
   <body>
     <div class="profile-background" aria-hidden="true">
@@ -39,10 +39,17 @@
             <img src="assets/avatar-decoration.png" alt="" width="112" height="112">
           </picture>
         </div>
-        <h1 id="profile-name">xPixio</h1>
+        <h1 id="profile-name" aria-label="xPixio"><span aria-hidden="true">xPixio</span></h1>
       </header>
 
       <nav class="button-stack" aria-label="Linki xPixio">
+        <a class="button profile-link" href="https://discord.com/users/997381498548277278">
+          <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+          <span>
+            <strong>Discord · @xpixio</strong>
+            <small>HypeSquad Brilliance</small>
+          </span>
+        </a>
         <a class="button profile-link" href="https://github.com/xPixio">
           <img class="icon" src="images/icons/github.svg" alt="" width="24" height="24">
           <span>
@@ -59,6 +66,7 @@
         </a>
       </nav>
 
+      <p class="profile-source"><a href="https://guns.lol/xpixio">guns.lol · UID 618292</a></p>
       <audio id="profile-music" loop preload="none" src="assets/night.mp3"></audio>
     </main>
   </body>

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Satoshi;
+  src: url("https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root.theme-dark {
   background-color: #080d18;
 }
@@ -10,6 +18,7 @@
   padding: clamp(1rem, 5vw, 3rem);
   background-color: #080d18;
   color: #f0f7ff;
+  font-family: Satoshi, "Open Sans", system-ui, sans-serif;
   animation: profile-fade-in 1.8s ease-out both;
 }
 
@@ -25,8 +34,29 @@
 .profile-background {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   background: #080d18 url("../assets/forest-still.webp") center / cover no-repeat;
   pointer-events: none;
+}
+
+.profile-background::before {
+  position: absolute;
+  z-index: 1;
+  inset: -172px 0 0;
+  background-image:
+    radial-gradient(circle, #c9c9ff 0 0.7px, transparent 1.5px),
+    radial-gradient(circle, #c9c9ff 0 0.45px, transparent 1px);
+  background-position: 12px 37px, 85px 95px;
+  background-size: 149px 172px, 217px 172px;
+  opacity: 0.42;
+  content: "";
+  animation: night-drift 24s linear infinite;
+}
+
+@keyframes night-drift {
+  to {
+    transform: translateY(172px);
+  }
 }
 
 .profile-background video {
@@ -50,16 +80,18 @@
   padding: clamp(1.25rem, 6vw, 3rem);
   border: 1px solid #91b9d23d;
   border-radius: 1.75rem;
-  background: linear-gradient(145deg, #162436f7, #0d1622f7);
+  background: linear-gradient(145deg, #162436eb, #0d1622ed);
   box-shadow: 0 2rem 6rem #0008, 0 0 3rem #70bdd616, inset 0 1px #effaff0f;
   text-align: left;
 }
 
 .profile-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(0.9rem, 4vw, 1.75rem);
-  margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .profile-avatar {
@@ -92,10 +124,10 @@
 
 .profile-header h1 {
   margin: 0;
-  color: #f0f7ff;
+  color: #e4e6ff;
   font-size: clamp(2.25rem, 9vw, 3.75rem);
-  letter-spacing: -0.06em;
-  text-shadow: 0 0 1.75rem #a2dcfa4d;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 1.75rem #c9c9ff80;
 }
 
 .profile .button-stack {
@@ -134,6 +166,21 @@
 .profile-link strong,
 .profile-link small {
   display: block;
+}
+
+.container.profile .profile-source {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+:root.theme-dark .profile-source a {
+  color: #c1d0e0;
+  text-underline-offset: 0.2em;
+}
+
+:root.theme-dark .profile-source a:hover {
+  color: #f0f7ff;
 }
 
 .profile-link small {
@@ -210,9 +257,22 @@
   }
 }
 
-@media (max-height: 30rem) and (max-width: 55rem) {
+@media (max-height: 39rem) and (max-width: 55rem) {
   :root.theme-dark body {
-    padding-top: 5rem;
+    padding-block: 5rem 1rem;
+  }
+
+  .container.profile {
+    padding-block: 1.25rem;
+  }
+
+  .profile-header {
+    margin-bottom: 1rem;
+  }
+
+  .profile .profile-link {
+    min-height: 3.5rem;
+    padding-block: 0.5rem;
   }
 }
 
@@ -223,6 +283,10 @@
 
   .profile-background video {
     display: none;
+  }
+
+  .profile-background::before {
+    animation: none;
   }
 
   .profile .profile-link {
