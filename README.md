@@ -2,6 +2,16 @@
 
 Kod profilu [xpixio.github.io](https://xpixio.github.io/).
 
-Linki i tekst są w `index.html`. Kolory i wygląd karty są w `css/profile.css`. Strona działa jako statyczny HTML i CSS w GitHub Pages.
+## Edycja
+
+- `index.html` zawiera nazwę, linki, widżet Discorda i metadane podglądu.
+- `css/profile.css` określa kolory, wygląd karty i panelu dźwięku oraz czas wejścia strony.
+- `js/profile-effects.js` obsługuje animację nazwy, tytuł karty i film w tle.
+- `js/profile-audio.js` obsługuje muzykę, narastanie głośności i zapamiętywanie suwaka w danej przeglądarce.
+- `assets/` zawiera wideo, klatkę zastępczą, awatar, dekorację, kursor, ikonę strony i utwór.
+
+## Publikacja
+
+GitHub Pages publikuje pliki z gałęzi `main`. Po zmianie CSS lub JavaScriptu z numerem `?v=` w `index.html` zwiększ ten numer, żeby przeglądarki pobrały nową wersję zasobu. Po wdrożeniu sprawdź stronę na komputerze i telefonie, play/pauzę, suwak oraz trzy odnośniki.
 
 Szablon [LittleLink](https://github.com/sethcottle/littlelink) autorstwa Setha Cottle'a jest dostępny na [licencji MIT](LICENSE.md).

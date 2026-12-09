@@ -7,6 +7,16 @@ const audioContext = new AudioContext();
 const fadeGain = audioContext.createGain();
 const userGain = audioContext.createGain();
 const fadeDuration = 2.5;
+const volumeStorageKey = 'xpixio.musicVolume';
+
+try {
+  const savedVolume = JSON.parse(localStorage.getItem(volumeStorageKey));
+  if (Number.isInteger(savedVolume) && savedVolume >= 0 && savedVolume <= 100) {
+    volumeSlider.value = savedVolume;
+  }
+} catch {
+  // The slider still works when browser storage is unavailable.
+}
 
 fadeGain.gain.value = 0;
 userGain.gain.value = volumeSlider.valueAsNumber / 100;
@@ -70,6 +80,12 @@ soundToggle.addEventListener('click', () => {
 
 volumeSlider.addEventListener('input', () => {
   userGain.gain.setTargetAtTime(volumeSlider.valueAsNumber / 100, audioContext.currentTime, 0.02);
+
+  try {
+    localStorage.setItem(volumeStorageKey, volumeSlider.value);
+  } catch {
+    // Keep the selected volume for this visit.
+  }
 });
 
 window.addEventListener('click', startMusicOnInteraction, { signal: playbackFallback.signal });
