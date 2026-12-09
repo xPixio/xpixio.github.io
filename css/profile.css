@@ -9,11 +9,6 @@
   place-items: center;
   padding: clamp(1rem, 5vw, 3rem);
   background-color: #080d18;
-  background-image:
-    radial-gradient(ellipse at 18% 10%, #152b47 0%, transparent 55%),
-    radial-gradient(ellipse at 90% 92%, #162b32 0%, transparent 48%),
-    radial-gradient(circle, #4a637670 1px, transparent 1px);
-  background-size: auto, auto, 1.5rem 1.5rem;
   color: #f0f7ff;
   animation: profile-fade-in 1.8s ease-out both;
 }
@@ -27,7 +22,29 @@
   }
 }
 
+.profile-background {
+  position: fixed;
+  inset: 0;
+  background: #080d18 url("../assets/forest-still.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.profile-background video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-background::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #02081221, #02081266);
+  content: "";
+}
+
 .container.profile {
+  z-index: 1;
   width: 100%;
   max-width: 35rem;
   padding: clamp(1.25rem, 6vw, 3rem);
@@ -45,15 +62,32 @@
   margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
 }
 
-.profile-header .avatar {
+.profile-avatar {
+  position: relative;
   flex: none;
   width: clamp(4rem, 17vw, 6rem);
-  height: clamp(4rem, 17vw, 6rem);
+  aspect-ratio: 1;
+}
+
+.profile-avatar .avatar {
+  width: 100%;
+  height: 100%;
   margin: 0;
   border: 1px solid #a9d8ee64;
-  border-radius: 1.25rem;
+  border-radius: 50%;
   background: #243650;
   box-shadow: 0 0 1.5rem #8de5fa24;
+}
+
+.avatar-decoration {
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+}
+
+.avatar-decoration img {
+  width: 100%;
+  height: 100%;
 }
 
 .profile-header h1 {
@@ -159,6 +193,10 @@
 @media (prefers-reduced-motion: reduce) {
   :root.theme-dark body {
     animation: none;
+  }
+
+  .profile-background video {
+    display: none;
   }
 
   .profile .profile-link {
