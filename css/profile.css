@@ -143,24 +143,43 @@
   font-weight: 400;
 }
 
-.profile .sound-toggle {
+.sound-controls {
+  position: fixed;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.75rem;
+  border: 1px solid #badbf226;
+  border-radius: 0.9rem;
+  background: #101b29ed;
+}
+
+.sound-controls[hidden] {
+  display: none;
+}
+
+.sound-controls .sound-toggle {
   --button-text: #f0f7ff;
-  --button-background: #a7c7e212;
-  --button-border: 1px solid #badbf226;
 
   flex: 0 0 2.75rem;
   width: 2.75rem;
   min-height: 2.75rem;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 0.85rem;
 }
 
-.profile .sound-toggle[hidden] {
-  display: none;
+.sound-controls input {
+  width: 7rem;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: #9cddf6;
 }
 
-.profile .sound-toggle:hover {
+.sound-toggle:hover {
   background-color: #a7d6ed24;
 }
 
@@ -185,8 +204,15 @@
   }
 
   .profile .profile-link,
-  .profile .sound-toggle {
+  .sound-controls button,
+  .sound-controls input {
     cursor: var(--profile-cursor), pointer;
+  }
+}
+
+@media (max-height: 30rem) and (max-width: 55rem) {
+  :root.theme-dark body {
+    padding-top: 5rem;
   }
 }
 

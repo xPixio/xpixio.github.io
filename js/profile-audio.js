@@ -1,12 +1,16 @@
 const music = document.querySelector('#profile-music');
+const soundControls = document.querySelector('.sound-controls');
 const soundToggle = document.querySelector('.sound-toggle');
+const volumeSlider = document.querySelector('#music-volume');
 const playbackFallback = new AbortController();
 const audioContext = new AudioContext();
-const volume = audioContext.createGain();
+const fadeGain = audioContext.createGain();
+const userGain = audioContext.createGain();
 const fadeDuration = 2.5;
 
-volume.gain.value = 0;
-audioContext.createMediaElementSource(music).connect(volume).connect(audioContext.destination);
+fadeGain.gain.value = 0;
+userGain.gain.value = volumeSlider.valueAsNumber / 100;
+audioContext.createMediaElementSource(music).connect(fadeGain).connect(userGain).connect(audioContext.destination);
 
 function updateSoundToggle() {
   const playing = !music.paused;
@@ -36,29 +40,33 @@ function stopFallbackWhenAudible() {
 audioContext.addEventListener('statechange', stopFallbackWhenAudible);
 music.addEventListener('playing', () => {
   const now = audioContext.currentTime;
-  const currentVolume = volume.gain.value;
-  volume.gain.cancelScheduledValues(now);
-  volume.gain.setValueAtTime(currentVolume, now);
-  volume.gain.linearRampToValueAtTime(1, now + fadeDuration);
+  const currentVolume = fadeGain.gain.value;
+  fadeGain.gain.cancelScheduledValues(now);
+  fadeGain.gain.setValueAtTime(currentVolume, now);
+  fadeGain.gain.linearRampToValueAtTime(1, now + fadeDuration);
 
   stopFallbackWhenAudible();
   updateSoundToggle();
-  soundToggle.hidden = false;
+  soundControls.hidden = false;
 });
 music.addEventListener('pause', () => {
   const now = audioContext.currentTime;
-  volume.gain.cancelScheduledValues(now);
-  volume.gain.setValueAtTime(0, now);
+  fadeGain.gain.cancelScheduledValues(now);
+  fadeGain.gain.setValueAtTime(0, now);
   updateSoundToggle();
 });
 music.addEventListener('error', () => {
   playbackFallback.abort();
-  soundToggle.hidden = true;
+  soundControls.hidden = true;
 });
 
 soundToggle.addEventListener('click', () => {
   if (music.paused) startMusic();
   else music.pause();
+});
+
+volumeSlider.addEventListener('input', () => {
+  userGain.gain.setTargetAtTime(volumeSlider.valueAsNumber / 100, audioContext.currentTime, 0.02);
 });
 
 window.addEventListener('click', startMusic, { signal: playbackFallback.signal });
