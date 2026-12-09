@@ -254,7 +254,7 @@
   accent-color: var(--profile-accent);
 }
 
-.sound-controls input:focus-visible {
+:root.theme-dark .sound-controls input:focus-visible {
   outline-offset: -2px;
 }
 
