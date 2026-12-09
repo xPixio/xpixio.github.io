@@ -1,6 +1,7 @@
 const backgroundVideo = document.querySelector('.profile-background video');
 const profileName = document.querySelector('#profile-name span');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const compactViewport = matchMedia('(max-width: 700px), (max-height: 500px)');
 const displayName = profileName.textContent;
 const title = document.title;
 const shuffleCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -21,23 +22,33 @@ function animateProfileText() {
   animationFrame = (animationFrame + 1) % 56;
 }
 
+function updateBackground() {
+  if (reducedMotion.matches || document.hidden) {
+    backgroundVideo.pause();
+    return;
+  }
+
+  if (!backgroundVideo.hasAttribute('src')) {
+    backgroundVideo.src = compactViewport.matches ? backgroundVideo.dataset.compactSrc : backgroundVideo.dataset.src;
+  }
+
+  backgroundVideo.play().catch(() => {});
+}
+
 function updateProfileEffects() {
   clearInterval(textTimer);
+  updateBackground();
+
   if (reducedMotion.matches) {
-    backgroundVideo.pause();
     profileName.textContent = displayName;
     document.title = title;
     return;
   }
 
-  if (!backgroundVideo.hasAttribute('src')) {
-    backgroundVideo.src = backgroundVideo.dataset.src;
-  }
-
-  backgroundVideo.play().catch(() => {});
   animationFrame = 0;
   textTimer = setInterval(animateProfileText, 115);
 }
 
+document.addEventListener('visibilitychange', updateBackground);
 reducedMotion.addEventListener('change', updateProfileEffects);
 updateProfileEffects();

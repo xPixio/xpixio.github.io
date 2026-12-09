@@ -10,6 +10,8 @@ Kod profilu [xpixio.github.io](https://xpixio.github.io/).
 - `js/profile-audio.js` obsługuje muzykę, narastanie głośności i zapamiętywanie suwaka w danej przeglądarce.
 - `assets/` zawiera wideo, klatkę zastępczą, awatar, dekorację, kursor, ikonę strony i utwór.
 
+Na mniejszych ekranach strona ładuje lżejsze wersje filmu i klatki zastępczej. Przy włączonym ograniczeniu ruchu pokazuje sam obraz tła.
+
 ## Publikacja
 
 GitHub Pages publikuje pliki z gałęzi `main`. Po zmianie CSS lub JavaScriptu z numerem `?v=` w `index.html` zwiększ ten numer, żeby przeglądarki pobrały nową wersję zasobu. Po wdrożeniu sprawdź stronę na komputerze i telefonie, play/pauzę, suwak oraz trzy odnośniki.

@@ -41,6 +41,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 700px), (max-height: 500px) {
+  .profile-background {
+    background-image: url("../assets/forest-still-mobile.webp");
+  }
+}
+
 .profile-background::before {
   position: absolute;
   z-index: 1;
