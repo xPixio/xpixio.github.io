@@ -9,6 +9,7 @@ Kod profilu [xpixio.github.io](https://xpixio.github.io/).
 - `js/profile-effects.js` obsługuje animację nazwy, tytuł karty i film w tle.
 - `js/profile-audio.js` obsługuje muzykę, narastanie głośności i zapamiętywanie suwaka w danej przeglądarce.
 - `assets/` zawiera wideo, klatkę zastępczą, awatar, dekorację, kursor, ikonę strony i utwór.
+- `assets/share-preview.jpg` to grafika widoczna przy udostępnianiu linku. Jej adres, rozmiar i alternatywny opis są w metadanych Open Graph w `index.html`.
 
 Na mniejszych ekranach strona ładuje lżejsze wersje filmu i klatki zastępczej. Przy włączonym ograniczeniu ruchu pokazuje sam obraz tła.
 
