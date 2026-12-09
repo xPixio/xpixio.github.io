@@ -21,14 +21,15 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=11">
-    <script defer src="js/profile-audio.js?v=5"></script>
-    <script defer src="js/profile-effects.js?v=2"></script>
+    <link rel="stylesheet" href="css/profile.css?v=12">
+    <script defer src="js/profile-audio.js?v=6"></script>
+    <script defer src="js/profile-effects.js?v=3"></script>
   </head>
   <body>
     <div class="profile-background" aria-hidden="true">
       <video muted loop playsinline preload="none" data-src="assets/forest.mp4" data-compact-src="assets/forest-mobile.mp4"></video>
     </div>
+    <button class="motion-toggle" type="button" aria-pressed="false" hidden>Ogranicz ruch</button>
     <div class="sound-controls" role="group" aria-label="Sterowanie muzyką">
       <button class="sound-toggle" type="button" aria-label="Włącz muzykę" title="Włącz muzykę"></button>
       <input id="music-volume" type="range" min="0" max="100" value="100" aria-label="Głośność muzyki">

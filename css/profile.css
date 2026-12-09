@@ -222,6 +222,38 @@
   flex: none;
 }
 
+.motion-toggle {
+  --button-text: #f0f7ff;
+  --button-background: #0c1925b8;
+  --button-border: 1px solid #badbf226;
+
+  position: fixed;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  width: auto;
+  min-height: 2.875rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  backdrop-filter: blur(8px);
+}
+
+.motion-toggle[aria-pressed="true"] {
+  --button-text: #e4e6ff;
+  --button-background: #242650ed;
+  --button-border: 1px solid #c9c9ff57;
+}
+
+.motion-toggle:hover {
+  box-shadow: inset 0 0 0 1px #badbf270;
+}
+
+.motion-toggle[hidden] {
+  display: none;
+}
+
 .sound-controls {
   position: fixed;
   z-index: 2;
@@ -253,7 +285,7 @@
 }
 
 .sound-controls input {
-  width: 7rem;
+  width: clamp(4rem, 20vw, 7rem);
   height: 2.75rem;
   margin: 0;
   border-radius: 0.45rem;
@@ -289,6 +321,7 @@
   }
 
   .profile .profile-link,
+  .motion-toggle,
   .sound-controls button,
   .sound-controls input {
     cursor: var(--profile-cursor), pointer;
@@ -337,6 +370,19 @@
   .profile-links {
     width: 100%;
   }
+}
+
+:root.theme-dark:is([data-motion-paused], [data-profile-entered]) body,
+:root[data-motion-paused] .profile-background::before {
+  animation: none;
+}
+
+:root[data-motion-paused] .profile-background video {
+  display: none;
+}
+
+:root[data-motion-paused] .profile .profile-link {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

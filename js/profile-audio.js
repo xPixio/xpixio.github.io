@@ -48,7 +48,10 @@ function stopFallbackWhenAudible() {
 }
 
 function startMusicOnInteraction(event) {
-  if (event.target !== soundToggle) startMusic();
+  if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+  if (event.target instanceof Element && event.target.closest('a, button, input')) return;
+
+  startMusic();
 }
 
 audioContext.addEventListener('statechange', stopFallbackWhenAudible);
