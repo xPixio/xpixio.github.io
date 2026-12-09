@@ -37,6 +37,10 @@ function stopFallbackWhenAudible() {
   }
 }
 
+function startMusicOnInteraction(event) {
+  if (event.target !== soundToggle) startMusic();
+}
+
 audioContext.addEventListener('statechange', stopFallbackWhenAudible);
 music.addEventListener('playing', () => {
   const now = audioContext.currentTime;
@@ -47,7 +51,6 @@ music.addEventListener('playing', () => {
 
   stopFallbackWhenAudible();
   updateSoundToggle();
-  soundControls.hidden = false;
 });
 music.addEventListener('pause', () => {
   const now = audioContext.currentTime;
@@ -69,6 +72,6 @@ volumeSlider.addEventListener('input', () => {
   userGain.gain.setTargetAtTime(volumeSlider.valueAsNumber / 100, audioContext.currentTime, 0.02);
 });
 
-window.addEventListener('click', startMusic, { signal: playbackFallback.signal });
-window.addEventListener('keydown', startMusic, { signal: playbackFallback.signal });
+window.addEventListener('click', startMusicOnInteraction, { signal: playbackFallback.signal });
+window.addEventListener('keydown', startMusicOnInteraction, { signal: playbackFallback.signal });
 startMusic();

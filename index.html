@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>xPixio</title>
     <meta name="description" content="Profil xPixio. Discord, GitHub i repozytorium HeroBot.">
-    <meta name="theme-color" content="#080d18">
+    <meta name="theme-color" content="#c9c9ff">
     <meta property="og:type" content="website">
     <meta property="og:title" content="xPixio">
     <meta property="og:description" content="Discord, GitHub i repozytorium HeroBot.">
@@ -15,16 +15,16 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=7">
-    <script defer src="js/profile-audio.js?v=3"></script>
+    <link rel="stylesheet" href="css/profile.css?v=8">
+    <script defer src="js/profile-audio.js?v=4"></script>
     <script defer src="js/profile-effects.js"></script>
   </head>
   <body>
     <div class="profile-background" aria-hidden="true">
       <video muted loop playsinline preload="none" data-src="assets/forest.mp4"></video>
     </div>
-    <div class="sound-controls" role="group" aria-label="Sterowanie muzyką" hidden>
-      <button class="sound-toggle" type="button" aria-label="Wznów muzykę"></button>
+    <div class="sound-controls" role="group" aria-label="Sterowanie muzyką">
+      <button class="sound-toggle" type="button" aria-label="Włącz muzykę" title="Włącz muzykę"></button>
       <input id="music-volume" type="range" min="0" max="100" value="100" aria-label="Głośność muzyki">
     </div>
     <main class="container profile" aria-labelledby="profile-name">
@@ -45,11 +45,14 @@
       <nav class="profile-links" aria-label="Linki xPixio">
         <a class="button profile-link discord-widget" href="https://discord.com/users/997381498548277278">
           <span class="discord-icon">
-            <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+            <img class="icon" src="images/icons/discord.svg" alt="Discord" width="24" height="24">
           </span>
           <span>
             <strong>@xpixio</strong>
-            <small>Discord · HypeSquad Brilliance</small>
+            <small class="discord-badge">
+              <img src="assets/hypesquad-brilliance.png" alt="" width="17" height="17">
+              HypeSquad Brilliance
+            </small>
           </span>
         </a>
         <a class="button profile-link" href="https://github.com/xPixio">

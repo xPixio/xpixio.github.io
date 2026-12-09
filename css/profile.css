@@ -7,6 +7,8 @@
 }
 
 :root.theme-dark {
+  --profile-accent: #c9c9ff;
+
   background-color: #080d18;
 }
 
@@ -44,8 +46,8 @@
   z-index: 1;
   inset: -172px 0 0;
   background-image:
-    radial-gradient(circle, #c9c9ff 0 0.7px, transparent 1.5px),
-    radial-gradient(circle, #c9c9ff 0 0.45px, transparent 1px);
+    radial-gradient(circle, var(--profile-accent) 0 0.7px, transparent 1.5px),
+    radial-gradient(circle, var(--profile-accent) 0 0.45px, transparent 1px);
   background-position: 12px 37px, 85px 95px;
   background-size: 149px 172px, 217px 172px;
   opacity: 0.42;
@@ -127,10 +129,10 @@
 
 .profile-header h1 {
   margin: 0;
-  color: #e4e6ff;
-  font-size: clamp(2.15rem, 9vw, 3.6rem);
-  font-weight: 650;
-  letter-spacing: 0.09em;
+  color: var(--profile-accent);
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-shadow: 0 0 1.75rem #c9c9ff80;
 }
 
@@ -138,7 +140,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
-  max-width: 21rem;
+  max-width: 19.5rem;
   margin: 0 auto;
 }
 
@@ -204,6 +206,16 @@
   font-weight: 400;
 }
 
+.discord-widget .discord-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.discord-badge img {
+  flex: none;
+}
+
 .sound-controls {
   position: fixed;
   z-index: 2;
@@ -238,7 +250,7 @@
   width: 7rem;
   height: 2.75rem;
   margin: 0;
-  accent-color: #9cddf6;
+  accent-color: var(--profile-accent);
 }
 
 .sound-toggle:hover {
