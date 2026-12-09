@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=6">
+    <link rel="stylesheet" href="css/profile.css?v=7">
     <script defer src="js/profile-audio.js?v=3"></script>
     <script defer src="js/profile-effects.js"></script>
   </head>
@@ -32,41 +32,36 @@
         <div class="profile-avatar">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar-still.webp">
-            <img class="avatar" src="assets/avatar.webp" alt="" width="96" height="96" fetchpriority="high">
+            <img class="avatar" src="assets/avatar.webp" alt="" width="120" height="120" fetchpriority="high">
           </picture>
           <picture class="avatar-decoration">
             <source media="(prefers-reduced-motion: reduce)" srcset="assets/avatar-decoration-still.png">
-            <img src="assets/avatar-decoration.png" alt="" width="112" height="112">
+            <img src="assets/avatar-decoration.png" alt="" width="139" height="139">
           </picture>
         </div>
         <h1 id="profile-name" aria-label="xPixio"><span aria-hidden="true">xPixio</span></h1>
       </header>
 
-      <nav class="button-stack" aria-label="Linki xPixio">
-        <a class="button profile-link" href="https://discord.com/users/997381498548277278">
-          <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+      <nav class="profile-links" aria-label="Linki xPixio">
+        <a class="button profile-link discord-widget" href="https://discord.com/users/997381498548277278">
+          <span class="discord-icon">
+            <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+          </span>
           <span>
-            <strong>Discord · @xpixio</strong>
-            <small>HypeSquad Brilliance</small>
+            <strong>@xpixio</strong>
+            <small>Discord · HypeSquad Brilliance</small>
           </span>
         </a>
         <a class="button profile-link" href="https://github.com/xPixio">
-          <img class="icon" src="images/icons/github.svg" alt="" width="24" height="24">
-          <span>
-            <strong>GitHub</strong>
-            <small>Profil i aktywność</small>
-          </span>
+          <img class="icon" src="images/icons/github.svg" alt="" width="20" height="20">
+          GitHub
         </a>
         <a class="button profile-link" href="https://github.com/xPixio/HeroBot">
-          <img class="icon" src="images/icons/generic-code.svg" alt="" width="24" height="24">
-          <span>
-            <strong>HeroBot</strong>
-            <small>Repozytorium na GitHubie</small>
-          </span>
+          <img class="icon" src="images/icons/generic-code.svg" alt="" width="20" height="20">
+          HeroBot
         </a>
       </nav>
 
-      <p class="profile-source"><a href="https://guns.lol/xpixio">guns.lol · UID 618292</a></p>
       <audio id="profile-music" loop preload="none" src="assets/night.mp3"></audio>
     </main>
   </body>

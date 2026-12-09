@@ -69,35 +69,38 @@
 .profile-background::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #02081221, #02081266);
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 20%, #03091378 100%),
+    linear-gradient(180deg, #02081221, #02081266);
   content: "";
 }
 
 .container.profile {
   z-index: 1;
   width: 100%;
-  max-width: 35rem;
-  padding: clamp(1.25rem, 6vw, 3rem);
-  border: 1px solid #91b9d23d;
-  border-radius: 1.75rem;
-  background: linear-gradient(145deg, #162436eb, #0d1622ed);
-  box-shadow: 0 2rem 6rem #0008, 0 0 3rem #70bdd616, inset 0 1px #effaff0f;
-  text-align: left;
+  max-width: 30rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid #c9ddf02b;
+  border-radius: 1.8rem;
+  background: linear-gradient(160deg, #21384a70, #07131d91);
+  box-shadow: 0 1.5rem 5rem #0006, inset 0 1px #effaff19;
+  backdrop-filter: blur(8px);
+  text-align: center;
 }
 
 .profile-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.1rem, 4vw, 1.8rem);
   text-align: center;
 }
 
 .profile-avatar {
   position: relative;
   flex: none;
-  width: clamp(4rem, 17vw, 6rem);
+  width: clamp(5rem, 24vw, 7.5rem);
   aspect-ratio: 1;
 }
 
@@ -125,28 +128,32 @@
 .profile-header h1 {
   margin: 0;
   color: #e4e6ff;
-  font-size: clamp(2.25rem, 9vw, 3.75rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(2.15rem, 9vw, 3.6rem);
+  font-weight: 650;
+  letter-spacing: 0.09em;
   text-shadow: 0 0 1.75rem #c9c9ff80;
 }
 
-.profile .button-stack {
+.profile-links {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 21rem;
+  margin: 0 auto;
 }
 
 .profile .profile-link {
   --button-text: #f0f7ff;
-  --button-background: #a7c7e212;
+  --button-background: #b6d7f015;
   --button-border: 1px solid #badbf226;
 
-  justify-content: flex-start;
-  gap: 0.9rem;
+  gap: 0.55rem;
   width: 100%;
-  min-height: 4.25rem;
+  min-height: 2.85rem;
   margin: 0;
-  border-radius: 0.9rem;
-  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-radius: 999px;
+  font-size: 1rem;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -158,32 +165,39 @@
 }
 
 .profile .profile-link .icon {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.18rem;
+  height: 1.18rem;
   margin: 0;
 }
 
-.profile-link strong,
-.profile-link small {
+.profile .discord-widget {
+  --button-background: #101d2c85;
+
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  min-height: 4.1rem;
+  padding: 0.65rem;
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.discord-icon {
+  display: grid;
+  flex: 0 0 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border: 1px solid #c9c9ff30;
+  border-radius: 0.75rem;
+  background: #8187ce36;
+}
+
+.discord-widget strong,
+.discord-widget small {
   display: block;
 }
 
-.container.profile .profile-source {
-  margin: 1rem 0 0;
-  text-align: center;
-  font-size: 0.875rem;
-}
-
-:root.theme-dark .profile-source a {
-  color: #c1d0e0;
-  text-underline-offset: 0.2em;
-}
-
-:root.theme-dark .profile-source a:hover {
-  color: #f0f7ff;
-}
-
-.profile-link small {
+.discord-widget small {
   margin-top: 0.2rem;
   color: #c1d0e0;
   font-size: 0.875rem;
@@ -200,8 +214,9 @@
   gap: 0.5rem;
   padding-right: 0.75rem;
   border: 1px solid #badbf226;
-  border-radius: 0.9rem;
-  background: #101b29ed;
+  border-radius: 999px;
+  background: #0c1925b8;
+  backdrop-filter: blur(8px);
 }
 
 .sound-controls[hidden] {
@@ -216,7 +231,7 @@
   min-height: 2.75rem;
   margin: 0;
   padding: 0;
-  border-radius: 0.85rem;
+  border-radius: 50%;
 }
 
 .sound-controls input {
@@ -270,9 +285,34 @@
     margin-bottom: 1rem;
   }
 
-  .profile .profile-link {
-    min-height: 3.5rem;
-    padding-block: 0.5rem;
+  .profile-avatar {
+    width: clamp(5rem, 21vw, 6.25rem);
+  }
+}
+
+@media (max-height: 30rem) and (min-width: 34rem) {
+  .container.profile {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 33rem;
+  }
+
+  .profile-header {
+    margin-bottom: 0;
+  }
+
+  .profile-header h1 {
+    font-size: clamp(2rem, 4vw, 2.4rem);
+  }
+
+  .profile-avatar {
+    width: 5.25rem;
+  }
+
+  .profile-links {
+    width: 100%;
   }
 }
 
