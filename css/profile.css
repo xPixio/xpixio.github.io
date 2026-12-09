@@ -8,6 +8,8 @@
 
 :root.theme-dark {
   --profile-accent: #c9c9ff;
+  --surface-border: #b7d5f338;
+  --surface-shadow: 0 0.75rem 2rem #02061242;
 
   background-color: #080d18;
 }
@@ -86,13 +88,15 @@
 .container.profile {
   z-index: 1;
   width: 100%;
-  max-width: 30rem;
-  padding: clamp(1.25rem, 5vw, 2.5rem);
-  border: 1px solid #c9ddf02b;
-  border-radius: 1.8rem;
-  background: linear-gradient(160deg, #21384a70, #07131d91);
-  box-shadow: 0 1.5rem 5rem #0006, inset 0 1px #effaff19;
-  backdrop-filter: blur(8px);
+  max-width: 31rem;
+  padding: clamp(1.35rem, 5vw, 2.65rem);
+  border: 1px solid var(--surface-border);
+  border-radius: 1.85rem;
+  background:
+    radial-gradient(ellipse at 50% 4%, #87bff327, transparent 63%),
+    linear-gradient(152deg, #112e3d90, #07121bd4);
+  box-shadow: 0 1.7rem 5rem #0008, inset 0 1px #e3dcff24;
+  backdrop-filter: blur(10px);
   text-align: center;
 }
 
@@ -119,7 +123,7 @@
   border: 1px solid #a9d8ee64;
   border-radius: 50%;
   background: #243650;
-  box-shadow: 0 0 1.5rem #8de5fa24;
+  box-shadow: 0 0 0 4px #a4bef51a, 0 0 2.5rem #80b7ff42;
 }
 
 .avatar-decoration {
@@ -137,23 +141,28 @@
   margin: 0;
   color: var(--profile-accent);
   font-size: clamp(2.1rem, 8vw, 3.2rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-shadow: 0 0 1.75rem #c9c9ff80;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 0.35rem #050b18c7, 0 0 1.6rem #a2a3ff6b;
+}
+
+.profile-details {
+  width: 100%;
+  min-width: 0;
+  max-width: 20.25rem;
+  margin-inline: auto;
 }
 
 .profile-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
-  max-width: 19.5rem;
-  margin: 0 auto;
 }
 
 .profile .profile-link {
   --button-text: #f0f7ff;
-  --button-background: #b6d7f015;
-  --button-border: 1px solid #badbf226;
+  --button-background: #1a364998;
+  --button-border: 1px solid #b7d5f33b;
 
   gap: 0.55rem;
   width: 100%;
@@ -167,7 +176,7 @@
 
 .profile .profile-link:hover,
 .profile .profile-link:focus-visible {
-  background-color: #a7d6ed24;
+  background-color: #365a72b8;
   border-color: #a7d6ed77;
   box-shadow: 0 0 1.25rem #a7d6ed24;
 }
@@ -179,15 +188,21 @@
 }
 
 .profile .discord-widget {
-  --button-background: #101d2ca6;
+  --button-background: #101d2cbd;
+  --button-border: 1px solid #b2b7ff38;
 
   grid-column: 1 / -1;
   justify-content: flex-start;
   gap: 0.8rem;
   min-height: 4.1rem;
-  padding: 0.65rem;
+  padding: 0.72rem;
   border-radius: 1rem;
   text-align: left;
+}
+
+.profile .discord-widget:hover,
+.profile .discord-widget:focus-visible {
+  background-color: #25364dc7;
 }
 
 .discord-icon {
@@ -197,7 +212,24 @@
   place-items: center;
   border: 1px solid #c9c9ff30;
   border-radius: 0.75rem;
-  background: #8187ce36;
+  background: linear-gradient(145deg, #8b8ce653, #4f578b3b);
+}
+
+.discord-details {
+  min-width: 0;
+}
+
+.discord-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.55rem;
+}
+
+.discord-identity > span {
+  color: #c9c9ff;
+  font-size: 0.8rem;
+  font-weight: 550;
 }
 
 .discord-widget strong,
@@ -222,36 +254,62 @@
   flex: none;
 }
 
-.motion-toggle {
-  --button-text: #f0f7ff;
-  --button-background: #0c1925b8;
-  --button-border: 1px solid #badbf226;
+.profile-share {
+  margin-top: 0.65rem;
+}
 
-  position: fixed;
-  z-index: 2;
-  top: max(1rem, env(safe-area-inset-top));
-  left: max(1rem, env(safe-area-inset-left));
+.share-button {
+  --button-text: #d3ddf2;
+  --button-background: #132735a3;
+  --button-border: 1px solid #b7d5f330;
+
+  gap: 0.5rem;
   width: auto;
-  min-height: 2.875rem;
+  min-height: 2.75rem;
   margin: 0;
-  padding: 0.6rem 0.8rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 999px;
   font-size: 0.875rem;
-  backdrop-filter: blur(8px);
 }
 
-.motion-toggle[aria-pressed="true"] {
-  --button-text: #e4e6ff;
-  --button-background: #242650ed;
-  --button-border: 1px solid #c9c9ff57;
+.share-button:hover,
+.share-button:focus-visible {
+  background: #2b4562bb;
 }
 
-.motion-toggle:hover {
-  box-shadow: inset 0 0 0 1px #badbf270;
+.share-button::before {
+  width: 0.62rem;
+  height: 0.64rem;
+  border: 1px solid currentColor;
+  border-radius: 0.12rem;
+  box-shadow: -0.19rem -0.18rem 0 -1px currentColor;
+  content: "";
 }
 
-.motion-toggle[hidden] {
+.profile-share[hidden],
+.share-address[hidden] {
   display: none;
+}
+
+.share-address {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: #0c1925;
+  color: #f0f7ff;
+  font-size: 0.875rem;
+}
+
+.share-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .sound-controls {
@@ -263,9 +321,10 @@
   align-items: center;
   gap: 0.5rem;
   padding-right: 0.75rem;
-  border: 1px solid #badbf226;
+  border: 1px solid var(--surface-border);
   border-radius: 999px;
-  background: #0c1925b8;
+  background: #0c1925e0;
+  box-shadow: var(--surface-shadow), inset 0 1px #dce2ff15;
   backdrop-filter: blur(8px);
 }
 
@@ -284,6 +343,11 @@
   border-radius: 50%;
 }
 
+.sound-toggle[data-playing="true"] {
+  --button-text: var(--profile-accent);
+  --button-background: #b2b7ff17;
+}
+
 .sound-controls input {
   width: clamp(4rem, 20vw, 7rem);
   height: 2.75rem;
@@ -292,8 +356,21 @@
   accent-color: var(--profile-accent);
 }
 
+.volume-value {
+  min-width: 2.45rem;
+  color: #d3ddf2;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 :root.theme-dark .sound-controls input:focus-visible {
   outline-offset: -2px;
+}
+
+:root.theme-dark .profile :focus-visible,
+:root.theme-dark .sound-controls :focus-visible {
+  outline-color: var(--profile-accent);
 }
 
 .sound-toggle:hover {
@@ -321,7 +398,7 @@
   }
 
   .profile .profile-link,
-  .motion-toggle,
+  .share-button,
   .sound-controls button,
   .sound-controls input {
     cursor: var(--profile-cursor), pointer;
@@ -367,22 +444,10 @@
     width: 5.25rem;
   }
 
-  .profile-links {
-    width: 100%;
-  }
 }
 
-:root.theme-dark:is([data-motion-paused], [data-profile-entered]) body,
-:root[data-motion-paused] .profile-background::before {
+:root.theme-dark[data-profile-entered] body {
   animation: none;
-}
-
-:root[data-motion-paused] .profile-background video {
-  display: none;
-}
-
-:root[data-motion-paused] .profile .profile-link {
-  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

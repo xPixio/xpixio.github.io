@@ -2,11 +2,12 @@ const music = document.querySelector('#profile-music');
 const soundControls = document.querySelector('.sound-controls');
 const soundToggle = document.querySelector('.sound-toggle');
 const volumeSlider = document.querySelector('#music-volume');
+const volumeValue = document.querySelector('.volume-value');
 const playbackFallback = new AbortController();
 const audioContext = new AudioContext();
 const fadeGain = audioContext.createGain();
 const userGain = audioContext.createGain();
-const fadeDuration = 2.5;
+const fadeDuration = 1.2;
 const volumeStorageKey = 'xpixio.musicVolume';
 
 try {
@@ -20,7 +21,9 @@ try {
 
 fadeGain.gain.value = 0;
 userGain.gain.value = volumeSlider.valueAsNumber / 100;
+volumeValue.textContent = `${volumeSlider.value}%`;
 audioContext.createMediaElementSource(music).connect(fadeGain).connect(userGain).connect(audioContext.destination);
+soundControls.hidden = false;
 
 function updateSoundToggle() {
   const playing = !music.paused;
@@ -82,6 +85,7 @@ soundToggle.addEventListener('click', () => {
 });
 
 volumeSlider.addEventListener('input', () => {
+  volumeValue.textContent = `${volumeSlider.value}%`;
   userGain.gain.setTargetAtTime(volumeSlider.valueAsNumber / 100, audioContext.currentTime, 0.02);
 
   try {

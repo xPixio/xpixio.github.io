@@ -11,7 +11,7 @@
     <meta property="og:description" content="Profil xPixio z linkami do Discorda, GitHuba i projektu HeroBot.">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:url" content="https://xpixio.github.io/">
-    <meta property="og:image" content="https://xpixio.github.io/assets/share-preview.jpg">
+    <meta property="og:image" content="https://xpixio.github.io/assets/share-preview.jpg?v=2">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,18 +21,19 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=12">
-    <script defer src="js/profile-audio.js?v=6"></script>
-    <script defer src="js/profile-effects.js?v=3"></script>
+    <link rel="stylesheet" href="css/profile.css?v=13">
+    <script defer src="js/profile-audio.js?v=7"></script>
+    <script defer src="js/profile-effects.js?v=4"></script>
+    <script defer src="js/profile-share.js"></script>
   </head>
   <body>
     <div class="profile-background" aria-hidden="true">
       <video muted loop playsinline preload="none" data-src="assets/forest.mp4" data-compact-src="assets/forest-mobile.mp4"></video>
     </div>
-    <button class="motion-toggle" type="button" aria-pressed="false" hidden>Ogranicz ruch</button>
-    <div class="sound-controls" role="group" aria-label="Sterowanie muzyką">
+    <div class="sound-controls" role="group" aria-label="Sterowanie muzyką" hidden>
       <button class="sound-toggle" type="button" aria-label="Włącz muzykę" title="Włącz muzykę"></button>
       <input id="music-volume" type="range" min="0" max="100" value="100" aria-label="Głośność muzyki">
+      <span class="volume-value" aria-hidden="true">100%</span>
     </div>
     <main class="container profile" aria-labelledby="profile-name">
       <header class="profile-header">
@@ -49,30 +50,40 @@
         <h1 id="profile-name" aria-label="xPixio"><span aria-hidden="true">xPixio</span></h1>
       </header>
 
-      <nav class="profile-links" aria-label="Linki xPixio">
-        <a class="button profile-link discord-widget" href="https://discord.com/users/997381498548277278">
-          <span class="discord-icon">
-            <img class="icon" src="images/icons/discord.svg" alt="Discord" width="24" height="24">
-          </span>
-          <span>
-            <strong>@xpixio</strong>
-            <small class="discord-badge">
-              <img src="assets/hypesquad-brilliance.png" alt="" width="17" height="17">
-              HypeSquad Brilliance
-            </small>
-          </span>
-        </a>
-        <a class="button profile-link" href="https://github.com/xPixio">
-          <img class="icon" src="images/icons/github.svg" alt="" width="20" height="20">
-          GitHub
-        </a>
-        <a class="button profile-link" href="https://github.com/xPixio/HeroBot">
-          <img class="icon" src="images/icons/generic-code.svg" alt="" width="20" height="20">
-          HeroBot
-        </a>
-      </nav>
+      <div class="profile-details">
+        <nav class="profile-links" aria-label="Linki xPixio">
+          <a class="button profile-link discord-widget" href="https://discord.com/users/997381498548277278">
+            <span class="discord-icon">
+              <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+            </span>
+            <span class="discord-details">
+              <span class="discord-identity"><strong>@xpixio</strong><span>Discord</span></span>
+              <small class="discord-badge">
+                <img src="assets/hypesquad-brilliance.png" alt="" width="17" height="17">
+                HypeSquad Brilliance
+              </small>
+            </span>
+          </a>
+          <a class="button profile-link" href="https://github.com/xPixio">
+            <img class="icon" src="images/icons/github.svg" alt="" width="20" height="20">
+            GitHub
+          </a>
+          <a class="button profile-link" href="https://github.com/xPixio/HeroBot">
+            <img class="icon" src="images/icons/generic-code.svg" alt="" width="20" height="20">
+            HeroBot
+          </a>
+        </nav>
 
-      <audio id="profile-music" loop preload="none" src="assets/night.mp3"></audio>
+        <div class="profile-share" hidden>
+          <button type="button" class="share-button" aria-label="Kopiuj link do profilu">
+            <span>Kopiuj link</span>
+          </button>
+          <input class="share-address" type="url" aria-label="Adres profilu do skopiowania" readonly hidden>
+          <span class="share-status" role="status"></span>
+        </div>
+      </div>
+
+      <audio id="profile-music" loop preload="metadata" src="assets/night.mp3?v=2"></audio>
     </main>
   </body>
 </html>
