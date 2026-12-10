@@ -21,9 +21,10 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/profile.css?v=15">
+    <link rel="stylesheet" href="css/profile.css?v=16">
     <script defer src="js/profile-audio.js?v=8"></script>
     <script defer src="js/profile-effects.js?v=5"></script>
+    <script type="module" src="js/discord-presence.js"></script>
   </head>
   <body>
     <div class="profile-background" aria-hidden="true">
@@ -55,10 +56,14 @@
         <nav class="profile-links" aria-label="Linki xPixio">
           <a class="button profile-link discord-widget" href="https://discord.com/users/997381498548277278">
             <span class="profile-link-icon">
-              <img class="icon" src="images/icons/discord.svg" alt="" width="24" height="24">
+              <img class="icon" src="images/icons/discord.svg" alt="Discord" width="24" height="24">
             </span>
             <span class="discord-details">
-              <span class="discord-identity"><strong>@xpixio</strong><span>Discord</span></span>
+              <span class="discord-identity">
+                <strong>@xpixio</strong>
+                <span class="discord-platform" aria-hidden="true">Discord</span>
+                <span class="discord-presence" hidden></span>
+              </span>
               <small class="discord-badge">
                 <img src="assets/hypesquad-brilliance.png" alt="" width="17" height="17">
                 HypeSquad Brilliance
