@@ -21,9 +21,15 @@ try {
 
 fadeGain.gain.value = 0;
 userGain.gain.value = volumeSlider.valueAsNumber / 100;
-volumeValue.textContent = `${volumeSlider.value}%`;
+updateVolumeDisplay();
 audioContext.createMediaElementSource(music).connect(fadeGain).connect(userGain).connect(audioContext.destination);
 soundControls.hidden = false;
+
+function updateVolumeDisplay() {
+  const percentage = `${volumeSlider.value}%`;
+  volumeSlider.style.setProperty('--volume', percentage);
+  volumeValue.textContent = percentage;
+}
 
 function updateSoundToggle() {
   const playing = !music.paused;
@@ -85,7 +91,7 @@ soundToggle.addEventListener('click', () => {
 });
 
 volumeSlider.addEventListener('input', () => {
-  volumeValue.textContent = `${volumeSlider.value}%`;
+  updateVolumeDisplay();
   userGain.gain.setTargetAtTime(volumeSlider.valueAsNumber / 100, audioContext.currentTime, 0.02);
 
   try {

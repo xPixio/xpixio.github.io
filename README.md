@@ -6,7 +6,7 @@ Kod profilu [xpixio.github.io](https://xpixio.github.io/).
 
 - `index.html` zawiera nazwę, linki, widżet Discorda i metadane podglądu.
 - `css/profile.css` określa kolory, wygląd karty i panelu dźwięku oraz czas wejścia strony.
-- `js/profile-effects.js` obsługuje animację nazwy, tytuł karty i film w tle.
+- `js/profile-effects.js` obsługuje animację nazwy podczas wejścia i film w tle.
 - `js/profile-audio.js` obsługuje muzykę, narastanie głośności i zapamiętywanie suwaka w danej przeglądarce.
 - `assets/` zawiera wideo, klatkę zastępczą, awatar, dekorację, kursor, ikonę strony i utwór.
 - `assets/share-preview.jpg` to grafika widoczna przy udostępnianiu linku. Jej adres, rozmiar i alternatywny opis są w metadanych Open Graph w `index.html`.

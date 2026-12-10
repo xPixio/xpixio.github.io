@@ -3,7 +3,6 @@ const profileName = document.querySelector('#profile-name span');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const compactViewport = matchMedia('(max-width: 700px), (max-height: 500px)');
 const displayName = profileName.textContent;
-const title = document.title;
 const shuffleCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 let animationFrame = 0;
 let textTimer;
@@ -11,15 +10,17 @@ let textTimer;
 function animateProfileText() {
   const revealed = Math.floor(animationFrame / 2);
 
-  if (revealed <= displayName.length) {
-    const scrambled = Array.from({ length: displayName.length - revealed }, () =>
-      shuffleCharacters[Math.floor(Math.random() * shuffleCharacters.length)]
-    ).join('');
-    profileName.textContent = displayName.slice(0, revealed) + scrambled;
-    document.title = title.slice(0, Math.min(title.length, revealed + 1));
+  if (revealed >= displayName.length) {
+    profileName.textContent = displayName;
+    clearInterval(textTimer);
+    return;
   }
 
-  animationFrame = (animationFrame + 1) % 56;
+  const scrambled = Array.from({ length: displayName.length - revealed }, () =>
+    shuffleCharacters[Math.floor(Math.random() * shuffleCharacters.length)]
+  ).join('');
+  profileName.textContent = displayName.slice(0, revealed) + scrambled;
+  animationFrame++;
 }
 
 function updateBackground() {
@@ -42,7 +43,6 @@ function updateProfileEffects() {
   if (reducedMotion.matches) {
     document.documentElement.setAttribute('data-profile-entered', '');
     profileName.textContent = displayName;
-    document.title = title;
     return;
   }
 
